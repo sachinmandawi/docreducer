@@ -276,11 +276,25 @@
           <a href="./contact.html" class="nav-link">Contact</a>
         </nav>
 
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
-          <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="header-actions">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
+            <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg id="mobileMenuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg id="mobileMenuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+        <a href="#viewCompressor" class="mobile-nav-link active" id="mobileNavLinkCompress">Compress</a>
+        <a href="#viewConverter" class="mobile-nav-link" id="mobileNavLinkConvert">Convert</a>
+        <a href="./neet-photo-resizer.html" class="mobile-nav-link">NEET Guide</a>
+        <a href="./ssc-photo-resizer.html" class="mobile-nav-link">SSC Guide</a>
+        <a href="./about.html" class="mobile-nav-link">About</a>
+        <a href="./contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
     </header>
 
     <main class="container">
@@ -344,12 +358,12 @@
             </svg>
           </div>
           <h2 class="dropzone-title">Drop your image or PDF here, or browse</h2>
-          <p class="dropzone-sub">Supports JPG, PNG, WebP &amp; PDF up to 50 MB &bull; Paste with <kbd>Ctrl+V</kbd></p>
+          <p class="dropzone-sub">Supports JPG, PNG, WebP &amp; PDF up to 50 MB<span class="paste-hint"><span class="paste-sep" aria-hidden="true"> &bull; </span>Paste with <kbd>Ctrl+V</kbd></span></p>
           <button type="button" class="btn-browse" id="btnBrowse">Select Image or PDF</button>
           
           <div class="sample-trigger-row">
             <button type="button" class="btn-sample" id="btnSamplePhoto">Don't have a photo? Try sample image &rarr;</button>
-            <span style="color:var(--text-muted);">&bull;</span>
+            <span class="sample-sep" aria-hidden="true">&bull;</span>
             <button type="button" class="btn-sample" id="btnSamplePdfCompress">Try sample PDF certificate &rarr;</button>
           </div>
 
@@ -373,7 +387,7 @@
               </div>
             </div>
             
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div class="file-actions-group">
               <button type="button" class="btn-tool-action" id="btnRotatePhoto" title="Rotate Image 90 degrees">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                 Rotate 90&deg;
@@ -515,7 +529,7 @@
                       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
                   </span>
-                  <span>Advanced Options <span style="font-weight:400; font-size:0.8rem; color:var(--text-muted);">(Format &amp; Max Width)</span></span>
+                  <span>Advanced Options <span class="advanced-toggle-sub" style="font-weight:400; font-size:0.8rem; color:var(--text-muted);">(Format &amp; Max Width)</span></span>
                 </div>
                 <span class="chevron-indicator" id="advArrow">&darr;</span>
               </button>
@@ -646,7 +660,7 @@
                 </div>
               </div>
               
-              <div>
+              <div class="file-actions-group">
                 <button type="button" class="btn-change-file" id="btnPdfChangeFile">Change PDF</button>
               </div>
             </div>
@@ -771,7 +785,7 @@
 
           <div class="sample-trigger-row">
             <button type="button" class="btn-sample" id="btnSampleConverter">Don't have a photo? Try sample image &rarr;</button>
-            <span style="color:var(--text-muted);">&bull;</span>
+            <span class="sample-sep" aria-hidden="true">&bull;</span>
             <button type="button" class="btn-sample" id="btnSamplePdfToImage">Try sample PDF certificate &rarr;</button>
           </div>
 
@@ -795,7 +809,7 @@
               </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div class="file-actions-group">
               <button type="button" class="btn-tool-action" id="btnConverterRotate" title="Rotate Image 90 degrees">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                 Rotate 90&deg;
@@ -962,7 +976,7 @@
                 </div>
               </div>
               
-              <div>
+              <div class="file-actions-group">
                 <button type="button" class="btn-change-file" id="btnPdfImgChangeFile">Change PDF</button>
               </div>
             </div>
@@ -1072,81 +1086,81 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>SSC CGL / CHSL / MTS / GD / Stenographer</strong></td>
-                <td>Passport Photograph</td>
-                <td><span class="badge-size">20 KB &ndash; 50 KB</span></td>
-                <td>3.5 cm &times; 4.5 cm (100 &times; 120 px)</td>
-                <td>JPEG / JPG</td>
+                <td data-label="Exam / Application Portal"><strong>SSC CGL / CHSL / MTS / GD / Stenographer</strong></td>
+                <td data-label="Document Type">Passport Photograph</td>
+                <td data-label="Required File Size"><span class="badge-size">20 KB &ndash; 50 KB</span></td>
+                <td data-label="Prescribed Dimensions">3.5 cm &times; 4.5 cm (100 &times; 120 px)</td>
+                <td data-label="Accepted Format">JPEG / JPG</td>
               </tr>
               <tr>
-                <td><strong>SSC Staff Selection Commission Portal</strong></td>
-                <td>Candidate Signature</td>
-                <td><span class="badge-size">10 KB &ndash; 20 KB</span></td>
-                <td>4.0 cm &times; 2.0 cm (140 &times; 60 px)</td>
-                <td>JPEG / JPG</td>
+                <td data-label="Exam / Application Portal"><strong>SSC Staff Selection Commission Portal</strong></td>
+                <td data-label="Document Type">Candidate Signature</td>
+                <td data-label="Required File Size"><span class="badge-size">10 KB &ndash; 20 KB</span></td>
+                <td data-label="Prescribed Dimensions">4.0 cm &times; 2.0 cm (140 &times; 60 px)</td>
+                <td data-label="Accepted Format">JPEG / JPG</td>
               </tr>
               <tr>
-                <td><strong>UPSC Civil Services (IAS/IPS), NDA &amp; CDS</strong></td>
-                <td>Candidate Photo</td>
-                <td><span class="badge-size">20 KB &ndash; 50 KB</span></td>
-                <td>350 &times; 350 px (Min) to 1000 &times; 1000 px</td>
-                <td>JPG / JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>UPSC Civil Services (IAS/IPS), NDA &amp; CDS</strong></td>
+                <td data-label="Document Type">Candidate Photo</td>
+                <td data-label="Required File Size"><span class="badge-size">20 KB &ndash; 50 KB</span></td>
+                <td data-label="Prescribed Dimensions">350 &times; 350 px (Min) to 1000 &times; 1000 px</td>
+                <td data-label="Accepted Format">JPG / JPEG</td>
               </tr>
               <tr>
-                <td><strong>UPSC Examination Commission Portal</strong></td>
-                <td>Candidate Signature</td>
-                <td><span class="badge-size">10 KB &ndash; 20 KB</span></td>
-                <td>350 &times; 350 px (Min) to 1000 &times; 1000 px</td>
-                <td>JPG / JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>UPSC Examination Commission Portal</strong></td>
+                <td data-label="Document Type">Candidate Signature</td>
+                <td data-label="Required File Size"><span class="badge-size">10 KB &ndash; 20 KB</span></td>
+                <td data-label="Prescribed Dimensions">350 &times; 350 px (Min) to 1000 &times; 1000 px</td>
+                <td data-label="Accepted Format">JPG / JPEG</td>
               </tr>
               <tr>
-                <td><strong>IBPS PO / Clerk &amp; SBI PO / Clerk</strong></td>
-                <td>Passport Photo</td>
-                <td><span class="badge-size">20 KB &ndash; 50 KB</span></td>
-                <td>200 &times; 230 pixels (4.5 &times; 3.5 cm)</td>
-                <td>JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>IBPS PO / Clerk &amp; SBI PO / Clerk</strong></td>
+                <td data-label="Document Type">Passport Photo</td>
+                <td data-label="Required File Size"><span class="badge-size">20 KB &ndash; 50 KB</span></td>
+                <td data-label="Prescribed Dimensions">200 &times; 230 pixels (4.5 &times; 3.5 cm)</td>
+                <td data-label="Accepted Format">JPEG</td>
               </tr>
               <tr>
-                <td><strong>IBPS / SBI Banking Portals</strong></td>
-                <td>Signature &amp; Thumb Impression</td>
-                <td><span class="badge-size">10 KB &ndash; 20 KB</span></td>
-                <td>140 &times; 60 pixels (White paper with black ink)</td>
-                <td>JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>IBPS / SBI Banking Portals</strong></td>
+                <td data-label="Document Type">Signature &amp; Thumb Impression</td>
+                <td data-label="Required File Size"><span class="badge-size">10 KB &ndash; 20 KB</span></td>
+                <td data-label="Prescribed Dimensions">140 &times; 60 pixels (White paper with black ink)</td>
+                <td data-label="Accepted Format">JPEG</td>
               </tr>
               <tr>
-                <td><strong>NEET UG &amp; JEE Main (National Testing Agency)</strong></td>
-                <td>Passport &amp; Postcard Photo</td>
-                <td><span class="badge-size">10 KB &ndash; 200 KB</span></td>
-                <td>3.5 &times; 4.5 cm / 4 &times; 6 inches</td>
-                <td>JPG / JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>NEET UG &amp; JEE Main (National Testing Agency)</strong></td>
+                <td data-label="Document Type">Passport &amp; Postcard Photo</td>
+                <td data-label="Required File Size"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
+                <td data-label="Prescribed Dimensions">3.5 &times; 4.5 cm / 4 &times; 6 inches</td>
+                <td data-label="Accepted Format">JPG / JPEG</td>
               </tr>
               <tr>
-                <td><strong>GATE Examination (IIT Organizing Institutes)</strong></td>
-                <td>Candidate Photograph</td>
-                <td><span class="badge-size">20 KB &ndash; 200 KB</span></td>
-                <td>480 &times; 640 pixels (Aspect Ratio ~ 3:4)</td>
-                <td>JPEG / JPG</td>
+                <td data-label="Exam / Application Portal"><strong>GATE Examination (IIT Organizing Institutes)</strong></td>
+                <td data-label="Document Type">Candidate Photograph</td>
+                <td data-label="Required File Size"><span class="badge-size">20 KB &ndash; 200 KB</span></td>
+                <td data-label="Prescribed Dimensions">480 &times; 640 pixels (Aspect Ratio ~ 3:4)</td>
+                <td data-label="Accepted Format">JPEG / JPG</td>
               </tr>
               <tr>
-                <td><strong>Indian Passport &amp; International Visa Applications</strong></td>
-                <td>Official Biometric Photo</td>
-                <td><span class="badge-size">Under 50 KB</span></td>
-                <td>35 mm &times; 45 mm (White plain background)</td>
-                <td>JPEG</td>
+                <td data-label="Exam / Application Portal"><strong>Indian Passport &amp; International Visa Applications</strong></td>
+                <td data-label="Document Type">Official Biometric Photo</td>
+                <td data-label="Required File Size"><span class="badge-size">Under 50 KB</span></td>
+                <td data-label="Prescribed Dimensions">35 mm &times; 45 mm (White plain background)</td>
+                <td data-label="Accepted Format">JPEG</td>
               </tr>
               <tr>
-                <td><strong>Sarathi Parivahan (Driving License Portal)</strong></td>
-                <td>Applicant Photo &amp; Signature</td>
-                <td><span class="badge-size">10 KB &ndash; 20 KB</span></td>
-                <td>Standard Parivahan portal upload limit</td>
-                <td>JPEG / JPG</td>
+                <td data-label="Exam / Application Portal"><strong>Sarathi Parivahan (Driving License Portal)</strong></td>
+                <td data-label="Document Type">Applicant Photo &amp; Signature</td>
+                <td data-label="Required File Size"><span class="badge-size">10 KB &ndash; 20 KB</span></td>
+                <td data-label="Prescribed Dimensions">Standard Parivahan portal upload limit</td>
+                <td data-label="Accepted Format">JPEG / JPG</td>
               </tr>
               <tr>
-                <td><strong>PAN Card &amp; Aadhaar Card Verification Uploads</strong></td>
-                <td>Document / Identity Proof</td>
-                <td><span class="badge-size">Under 200 KB</span></td>
-                <td>Standard legal document or ID card scan</td>
-                <td>JPG / PDF</td>
+                <td data-label="Exam / Application Portal"><strong>PAN Card &amp; Aadhaar Card Verification Uploads</strong></td>
+                <td data-label="Document Type">Document / Identity Proof</td>
+                <td data-label="Required File Size"><span class="badge-size">Under 200 KB</span></td>
+                <td data-label="Prescribed Dimensions">Standard legal document or ID card scan</td>
+                <td data-label="Accepted Format">JPG / PDF</td>
               </tr>
             </tbody>
           </table>
@@ -1172,44 +1186,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Privacy &amp; Data Security</strong></td>
-                <td><span class="badge-size">100% Private</span> &bull; Never leaves your device</td>
-                <td>Uploaded to third-party remote cloud servers</td>
+                <td data-label="Feature / Capability"><strong>Privacy &amp; Data Security</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">100% Private</span> &bull; Never leaves your device</td>
+                <td data-label="Traditional Cloud Compressors">Uploaded to third-party remote cloud servers</td>
               </tr>
               <tr>
-                <td><strong>Target KB Accuracy</strong></td>
-                <td><span class="badge-size">Exact KB Engine</span> &bull; 8-stage binary search</td>
-                <td>Vague percentage sliders (e.g. 50%), requiring guesswork</td>
+                <td data-label="Feature / Capability"><strong>Target KB Accuracy</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">Exact KB Engine</span> &bull; 8-stage binary search</td>
+                <td data-label="Traditional Cloud Compressors">Vague percentage sliders (e.g. 50%), requiring guesswork</td>
               </tr>
               <tr>
-                <td><strong>Processing Speed</strong></td>
-                <td><span class="badge-size">&lt; 500 Milliseconds</span> &bull; Instant in-memory</td>
-                <td>Slow due to upload, cloud queue, and download latency</td>
+                <td data-label="Feature / Capability"><strong>Processing Speed</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">&lt; 500 Milliseconds</span> &bull; Instant in-memory</td>
+                <td data-label="Traditional Cloud Compressors">Slow due to upload, cloud queue, and download latency</td>
               </tr>
               <tr>
-                <td><strong>Confidential Document Safety</strong></td>
-                <td>Safe for signatures, Aadhaar, PAN, and student certificates</td>
-                <td>Risks data interception and unknown server retention</td>
+                <td data-label="Feature / Capability"><strong>Confidential Document Safety</strong></td>
+                <td data-label="DocReducer (Client-Side)">Safe for signatures, Aadhaar, PAN, and student certificates</td>
+                <td data-label="Traditional Cloud Compressors">Risks data interception and unknown server retention</td>
               </tr>
               <tr>
-                <td><strong>Usage Caps &amp; Fees</strong></td>
-                <td><span class="badge-size">100% Free Forever</span> &bull; Unlimited files</td>
-                <td>Daily upload limits, trial restrictions, or paywalls</td>
+                <td data-label="Feature / Capability"><strong>Usage Caps &amp; Fees</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">100% Free Forever</span> &bull; Unlimited files</td>
+                <td data-label="Traditional Cloud Compressors">Daily upload limits, trial restrictions, or paywalls</td>
               </tr>
               <tr>
-                <td><strong>Watermarks</strong></td>
-                <td><span class="badge-size">Zero Watermarks</span> &bull; Clean output</td>
-                <td>Frequently embeds promotional watermarks or stamps</td>
+                <td data-label="Feature / Capability"><strong>Watermarks</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">Zero Watermarks</span> &bull; Clean output</td>
+                <td data-label="Traditional Cloud Compressors">Frequently embeds promotional watermarks or stamps</td>
               </tr>
               <tr>
-                <td><strong>Dual Specialized Tools</strong></td>
-                <td>Separate KB Compressor and JPG/PNG/WebP/PDF Converter</td>
-                <td>Usually single-purpose or cluttered with confusing menus</td>
+                <td data-label="Feature / Capability"><strong>Dual Specialized Tools</strong></td>
+                <td data-label="DocReducer (Client-Side)">Separate KB Compressor and JPG/PNG/WebP/PDF Converter</td>
+                <td data-label="Traditional Cloud Compressors">Usually single-purpose or cluttered with confusing menus</td>
               </tr>
               <tr>
-                <td><strong>Offline Capability</strong></td>
-                <td><span class="badge-size">Works Offline</span> &bull; Page cached in browser</td>
-                <td>Fails completely without an active internet connection</td>
+                <td data-label="Feature / Capability"><strong>Offline Capability</strong></td>
+                <td data-label="DocReducer (Client-Side)"><span class="badge-size">Works Offline</span> &bull; Page cached in browser</td>
+                <td data-label="Traditional Cloud Compressors">Fails completely without an active internet connection</td>
               </tr>
             </tbody>
           </table>
@@ -1221,7 +1235,7 @@
         <h2 class="section-heading">The Engineering Behind Lossless &amp; Lossy Image Compression</h2>
         <p class="section-subheading">How DocReducer delivers razor-sharp visual fidelity while slashing file sizes by over 95%:</p>
         
-        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:32px; line-height:1.75; color:var(--text-secondary);">
+        <div class="technical-guide-card">
           <h3 style="color:var(--text-primary); margin-bottom:12px; font-size:1.25rem;">1. Stripping Redundant EXIF &amp; Geolocation Metadata</h3>
           <p style="margin-bottom:18px;">Modern smartphones (iPhones, Samsung, Google Pixel, OnePlus) capture photos accompanied by hundreds of kilobytes of invisible metadata. This EXIF container includes GPS geographic coordinates, camera lens serial numbers, exposure histograms, device identifiers, and embedded low-resolution thumbnail duplicates. DocReducer strips away all non-visual metadata during the initial canvas ingest, instantly shaving off 15% to 25% of the file size without modifying a single image pixel.</p>
 
@@ -1389,46 +1403,46 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Image to PDF Converter</strong></td>
-                  <td>JPG, PNG, WebP, BMP</td>
-                  <td><span class="badge-format">PDF Document</span></td>
-                  <td>Govt job portal document uploads, UPSC admit card proofs, certificates, A4 printouts</td>
-                  <td>Original fit or ISO A4 sheet with 10mm margins &bull; 100% In-Browser</td>
+                  <td data-label="Conversion Mode"><strong>Image to PDF Converter</strong></td>
+                  <td data-label="Source Format">JPG, PNG, WebP, BMP</td>
+                  <td data-label="Target Output"><span class="badge-format">PDF Document</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Govt job portal document uploads, UPSC admit card proofs, certificates, A4 printouts</td>
+                  <td data-label="Core Advantages">Original fit or ISO A4 sheet with 10mm margins &bull; 100% In-Browser</td>
                 </tr>
                 <tr>
-                  <td><strong>PDF to Image (JPG/PNG)</strong></td>
-                  <td>PDF (Multi-page)</td>
-                  <td><span class="badge-format">JPG or PNG</span></td>
-                  <td>Extracting passport photo or signature from PDF admit card, splitting certificates</td>
-                  <td>High-DPI page extraction &bull; Individual page or complete ZIP download</td>
+                  <td data-label="Conversion Mode"><strong>PDF to Image (JPG/PNG)</strong></td>
+                  <td data-label="Source Format">PDF (Multi-page)</td>
+                  <td data-label="Target Output"><span class="badge-format">JPG or PNG</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Extracting passport photo or signature from PDF admit card, splitting certificates</td>
+                  <td data-label="Core Advantages">High-DPI page extraction &bull; Individual page or complete ZIP download</td>
                 </tr>
                 <tr>
-                  <td><strong>JPG / JPEG to WebP</strong></td>
-                  <td>JPG / JPEG</td>
-                  <td><span class="badge-format">Google WebP</span></td>
-                  <td>Modern website development, mobile apps, blogs, fast web page loading</td>
-                  <td>Save 25% to 35% file size with identical visual clarity &bull; Next-Gen format</td>
+                  <td data-label="Conversion Mode"><strong>JPG / JPEG to WebP</strong></td>
+                  <td data-label="Source Format">JPG / JPEG</td>
+                  <td data-label="Target Output"><span class="badge-format">Google WebP</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Modern website development, mobile apps, blogs, fast web page loading</td>
+                  <td data-label="Core Advantages">Save 25% to 35% file size with identical visual clarity &bull; Next-Gen format</td>
                 </tr>
                 <tr>
-                  <td><strong>PNG to JPG / JPEG</strong></td>
-                  <td>PNG (Transparent or solid)</td>
-                  <td><span class="badge-format">JPG / JPEG</span></td>
-                  <td>Government job portals that reject PNG files (SSC, UPSC, Banking, State PSCs)</td>
-                  <td>Automated clean white background compositing for transparent signatures</td>
+                  <td data-label="Conversion Mode"><strong>PNG to JPG / JPEG</strong></td>
+                  <td data-label="Source Format">PNG (Transparent or solid)</td>
+                  <td data-label="Target Output"><span class="badge-format">JPG / JPEG</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Government job portals that reject PNG files (SSC, UPSC, Banking, State PSCs)</td>
+                  <td data-label="Core Advantages">Automated clean white background compositing for transparent signatures</td>
                 </tr>
                 <tr>
-                  <td><strong>WebP / JPG to PNG</strong></td>
-                  <td>WebP, JPG</td>
-                  <td><span class="badge-format">PNG Lossless</span></td>
-                  <td>Diagrams, charts, line art, signatures, and graphics needing pixel-perfect edges</td>
-                  <td>Zero compression artifacts &bull; Lossless RGB reproduction</td>
+                  <td data-label="Conversion Mode"><strong>WebP / JPG to PNG</strong></td>
+                  <td data-label="Source Format">WebP, JPG</td>
+                  <td data-label="Target Output"><span class="badge-format">PNG Lossless</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Diagrams, charts, line art, signatures, and graphics needing pixel-perfect edges</td>
+                  <td data-label="Core Advantages">Zero compression artifacts &bull; Lossless RGB reproduction</td>
                 </tr>
                 <tr>
-                  <td><strong>WebP to JPG / JPEG</strong></td>
-                  <td>Google WebP</td>
-                  <td><span class="badge-format">Universal JPG</span></td>
-                  <td>Opening modern web images in legacy image viewers, Photoshop, or offline printing</td>
-                  <td>100% universal operating system and printer compatibility</td>
+                  <td data-label="Conversion Mode"><strong>WebP to JPG / JPEG</strong></td>
+                  <td data-label="Source Format">Google WebP</td>
+                  <td data-label="Target Output"><span class="badge-format">Universal JPG</span></td>
+                  <td data-label="Best Use Cases &amp; Portal Requirements">Opening modern web images in legacy image viewers, Photoshop, or offline printing</td>
+                  <td data-label="Core Advantages">100% universal operating system and printer compatibility</td>
                 </tr>
               </tbody>
             </table>
@@ -1451,39 +1465,39 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Privacy &amp; Data Security</strong></td>
-                  <td><span class="badge-size">100% Private</span> &bull; Never leaves your device</td>
-                  <td>Uploaded to third-party remote cloud servers</td>
+                  <td data-label="Feature / Capability"><strong>Privacy &amp; Data Security</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">100% Private</span> &bull; Never leaves your device</td>
+                  <td data-label="Traditional Cloud Converters">Uploaded to third-party remote cloud servers</td>
                 </tr>
                 <tr>
-                  <td><strong>Multi-Page PDF Extraction</strong></td>
-                  <td><span class="badge-size">Unlimited Pages</span> &bull; Free batch ZIP</td>
-                  <td>Capped at 2&ndash;3 pages; prompts costly subscription</td>
+                  <td data-label="Feature / Capability"><strong>Multi-Page PDF Extraction</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">Unlimited Pages</span> &bull; Free batch ZIP</td>
+                  <td data-label="Traditional Cloud Converters">Capped at 2&ndash;3 pages; prompts costly subscription</td>
                 </tr>
                 <tr>
-                  <td><strong>Processing Speed</strong></td>
-                  <td><span class="badge-size">&lt; 500 Milliseconds</span> &bull; Instant in RAM</td>
-                  <td>Slow due to upload, cloud queue, and download latency</td>
+                  <td data-label="Feature / Capability"><strong>Processing Speed</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">&lt; 500 Milliseconds</span> &bull; Instant in RAM</td>
+                  <td data-label="Traditional Cloud Converters">Slow due to upload, cloud queue, and download latency</td>
                 </tr>
                 <tr>
-                  <td><strong>Confidential Document Safety</strong></td>
-                  <td>Safe for signatures, Aadhaar, PAN, and student certificates</td>
-                  <td>Risks data interception and unknown server retention</td>
+                  <td data-label="Feature / Capability"><strong>Confidential Document Safety</strong></td>
+                  <td data-label="DocReducer (Client-Side)">Safe for signatures, Aadhaar, PAN, and student certificates</td>
+                  <td data-label="Traditional Cloud Converters">Risks data interception and unknown server retention</td>
                 </tr>
                 <tr>
-                  <td><strong>Watermarks</strong></td>
-                  <td><span class="badge-size">Zero Watermarks</span> &bull; Clean output</td>
-                  <td>Frequently embeds promotional watermarks or stamps</td>
+                  <td data-label="Feature / Capability"><strong>Watermarks</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">Zero Watermarks</span> &bull; Clean output</td>
+                  <td data-label="Traditional Cloud Converters">Frequently embeds promotional watermarks or stamps</td>
                 </tr>
                 <tr>
-                  <td><strong>Usage Caps &amp; Fees</strong></td>
-                  <td><span class="badge-size">100% Free Forever</span> &bull; Unlimited files</td>
-                  <td>Daily upload limits, trial restrictions, or paywalls</td>
+                  <td data-label="Feature / Capability"><strong>Usage Caps &amp; Fees</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">100% Free Forever</span> &bull; Unlimited files</td>
+                  <td data-label="Traditional Cloud Converters">Daily upload limits, trial restrictions, or paywalls</td>
                 </tr>
                 <tr>
-                  <td><strong>Offline Capability</strong></td>
-                  <td><span class="badge-size">Works Offline</span> &bull; Page cached in browser</td>
-                  <td>Fails completely without an active internet connection</td>
+                  <td data-label="Feature / Capability"><strong>Offline Capability</strong></td>
+                  <td data-label="DocReducer (Client-Side)"><span class="badge-size">Works Offline</span> &bull; Page cached in browser</td>
+                  <td data-label="Traditional Cloud Converters">Fails completely without an active internet connection</td>
                 </tr>
               </tbody>
             </table>
@@ -1495,7 +1509,7 @@
           <h2 class="section-heading">The Engineering Behind Client-Side Format Conversion</h2>
           <p class="section-subheading">How DocReducer achieves vector-accurate PDF generation and pristine image rendering in browser memory:</p>
           
-          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:32px; line-height:1.75; color:var(--text-secondary);">
+          <div class="technical-guide-card">
             <h3 style="color:var(--text-primary); margin-bottom:12px; font-size:1.25rem;">1. HTML5 Canvas Bit-Depth &amp; Alpha Channel Compositing</h3>
             <p style="margin-bottom:18px;">When converting transparent PNG or WebP images into JPEG format, browsers without custom compositing engines often render alpha areas as unsightly black rectangular voids. DocReducer uses an in-memory double-buffer canvas system with a dedicated white fill matrix (<code>#FFFFFF</code>) before blitting the source image bitmap. This guarantees seamless, compliant passport photo portraits and transparent signature scans ready for strict government portals.</p>
 

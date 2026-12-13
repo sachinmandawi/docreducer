@@ -241,6 +241,7 @@ function initApp() {
 
   // Event Listeners
   setupEventListeners();
+  setupMobileNav();
   setupToolSwitcher();
   setupConverterTool();
   setupPdfCompressTool();
@@ -753,7 +754,7 @@ async function setupBatchQueue(files) {
     itemEl.className = 'batch-item';
     itemEl.id = `batch-item-${i}`;
     itemEl.innerHTML = `
-      <span><strong>${file.name}</strong> (${formatBytes(file.size)})</span>
+      <span class="batch-file-info"><strong class="batch-file-name">${file.name}</strong> <span class="batch-file-size">(${formatBytes(file.size)})</span></span>
       <span class="batch-item-status" style="color:var(--text-muted);">Compressing...</span>
     `;
     batchList.appendChild(itemEl);
@@ -1093,6 +1094,42 @@ function closeAllDropdowns(exceptElement = null) {
 }
 
 /**
+ * Setup Mobile Header Navigation Drawer
+ */
+function setupMobileNav() {
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+  const iconOpen = document.getElementById('mobileMenuIconOpen');
+  const iconClose = document.getElementById('mobileMenuIconClose');
+  if (!mobileMenuBtn || !mobileNavDrawer) return;
+
+  const setMenuOpen = (isOpen) => {
+    mobileNavDrawer.classList.toggle('open', isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+    if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+  };
+
+  mobileMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!mobileNavDrawer.classList.contains('open'));
+  });
+
+  mobileNavDrawer.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (link) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (mobileNavDrawer.classList.contains('open') && !mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+}
+
+/**
  * Setup Tool Switcher (Compress vs Convert)
  */
 function setupToolSwitcher() {
@@ -1104,18 +1141,18 @@ function setupToolSwitcher() {
   }
 
   // Header Nav links (Compress & Convert)
-  const navCompress = document.querySelector('header a[href="#viewCompressor"]');
-  const navConvert = document.querySelector('header a[href="#viewConverter"]');
-  if (navCompress) {
-    navCompress.addEventListener('click', () => {
+  const navCompress = document.querySelectorAll('header a[href="#viewCompressor"]');
+  const navConvert = document.querySelectorAll('header a[href="#viewConverter"]');
+  navCompress.forEach(link => {
+    link.addEventListener('click', () => {
       switchTool('compressor');
     });
-  }
-  if (navConvert) {
-    navConvert.addEventListener('click', () => {
+  });
+  navConvert.forEach(link => {
+    link.addEventListener('click', () => {
       switchTool('converter');
     });
-  }
+  });
 }
 
 let currentConverterMode = 'all';
@@ -1206,6 +1243,8 @@ function switchTool(tool) {
   const convertContentWrapper = document.getElementById('convertContentWrapper');
   const navLinkCompress = document.getElementById('navLinkCompress');
   const navLinkConvert = document.getElementById('navLinkConvert');
+  const mobileNavLinkCompress = document.getElementById('mobileNavLinkCompress');
+  const mobileNavLinkConvert = document.getElementById('mobileNavLinkConvert');
 
   if (tool === 'converter') {
     if (viewCompressor) viewCompressor.style.display = 'none';
@@ -1225,6 +1264,8 @@ function switchTool(tool) {
 
     if (navLinkCompress) navLinkCompress.classList.remove('active');
     if (navLinkConvert) navLinkConvert.classList.add('active');
+    if (mobileNavLinkCompress) mobileNavLinkCompress.classList.remove('active');
+    if (mobileNavLinkConvert) mobileNavLinkConvert.classList.add('active');
 
     if (heroTitle) {
       heroTitle.innerHTML = 'Convert Image &amp; <span>PDF Documents</span> Online';
@@ -1253,6 +1294,8 @@ function switchTool(tool) {
 
     if (navLinkConvert) navLinkConvert.classList.remove('active');
     if (navLinkCompress) navLinkCompress.classList.add('active');
+    if (mobileNavLinkConvert) mobileNavLinkConvert.classList.remove('active');
+    if (mobileNavLinkCompress) mobileNavLinkCompress.classList.add('active');
 
     if (heroTitle) {
       heroTitle.innerHTML = 'Reduce Image &amp; Document <span>MB to KB</span> Online';
@@ -1625,7 +1668,7 @@ async function setupConverterBatchQueue(files) {
     itemEl.className = 'batch-item';
     itemEl.id = `conv-batch-item-${i}`;
     itemEl.innerHTML = `
-      <span><strong>${file.name}</strong> (${formatBytes(file.size)})</span>
+      <span class="batch-file-info"><strong class="batch-file-name">${file.name}</strong> <span class="batch-file-size">(${formatBytes(file.size)})</span></span>
       <span class="batch-item-status" style="color:var(--text-muted);">Converting...</span>
     `;
     converterBatchList.appendChild(itemEl);

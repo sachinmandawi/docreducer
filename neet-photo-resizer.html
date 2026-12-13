@@ -69,11 +69,25 @@
           <a href="./contact.html" class="nav-link">Contact</a>
         </nav>
 
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
-          <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="header-actions">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
+            <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg id="mobileMenuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg id="mobileMenuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+        <a href="./#viewCompressor" class="mobile-nav-link">Compress</a>
+        <a href="./#viewConverter" class="mobile-nav-link">Convert</a>
+        <a href="./neet-photo-resizer.html" class="mobile-nav-link active">NEET Guide</a>
+        <a href="./ssc-photo-resizer.html" class="mobile-nav-link">SSC Guide</a>
+        <a href="./about.html" class="mobile-nav-link">About</a>
+        <a href="./contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
     </header>
 
     <main class="standalone-page-wrapper">
@@ -107,46 +121,46 @@
             </thead>
             <tbody>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Passport Photograph</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">3.5 cm &times; 4.5 cm (2.5 &times; 3.5 in)</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Plain white background, 80% face coverage, ears visible, name &amp; date of photo at bottom</td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Passport Photograph</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">3.5 cm &times; 4.5 cm (2.5 &times; 3.5 in)</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">Plain white background, 80% face coverage, ears visible, name &amp; date of photo at bottom</td>
               </tr>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Postcard Size Photo</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">4.0 &times; 6.0 inches (10 &times; 15 cm)</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Identical to passport photo with name &amp; DOP. High clarity without borders</td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Postcard Size Photo</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">4.0 &times; 6.0 inches (10 &times; 15 cm)</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">Identical to passport photo with name &amp; DOP. High clarity without borders</td>
               </tr>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Candidate Signature</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">4 KB &ndash; 30 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">4.0 cm &times; 2.0 cm (approx 140 &times; 60 px)</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Black ink on white paper, running handwriting. <em>NO capital letters</em></td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Candidate Signature</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">4 KB &ndash; 30 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">4.0 cm &times; 2.0 cm (approx 140 &times; 60 px)</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">Black ink on white paper, running handwriting. <em>NO capital letters</em></td>
               </tr>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Fingers &amp; Thumb Impression</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Standard sheet scan</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">All 10 fingers (Left &amp; Right hand) in blue ink on clean white paper without smudging</td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Fingers &amp; Thumb Impression</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">10 KB &ndash; 200 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">Standard sheet scan</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">JPG / JPEG</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">All 10 fingers (Left &amp; Right hand) in blue ink on clean white paper without smudging</td>
               </tr>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Class 10 Certificate</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">50 KB &ndash; 300 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Standard A4 document</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">PDF Document</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Scanned copy of 10th pass certificate / mark sheet with legible roll number and dates</td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Class 10 Certificate</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">50 KB &ndash; 300 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">Standard A4 document</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">PDF Document</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">Scanned copy of 10th pass certificate / mark sheet with legible roll number and dates</td>
               </tr>
               <tr>
-                <td style="padding:12px; border:1px solid var(--border-color);"><strong>Category / PwBD Certificate</strong></td>
-                <td style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">50 KB &ndash; 300 KB</span></td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Standard A4 document</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">PDF Document</td>
-                <td style="padding:12px; border:1px solid var(--border-color);">Official certificate issued by competent authority in PDF format</td>
+                <td data-label="Document Type" style="padding:12px; border:1px solid var(--border-color);"><strong>Category / PwBD Certificate</strong></td>
+                <td data-label="Required File Size" style="padding:12px; border:1px solid var(--border-color);"><span class="badge-size">50 KB &ndash; 300 KB</span></td>
+                <td data-label="Prescribed Dimensions" style="padding:12px; border:1px solid var(--border-color);">Standard A4 document</td>
+                <td data-label="Accepted Format" style="padding:12px; border:1px solid var(--border-color);">PDF Document</td>
+                <td data-label="Mandatory Specifications" style="padding:12px; border:1px solid var(--border-color);">Official certificate issued by competent authority in PDF format</td>
               </tr>
             </tbody>
           </table>
@@ -259,6 +273,27 @@
         themeToggleBtn.addEventListener('click', () => {
           const current = document.documentElement.getAttribute('data-theme');
           applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      const mIconOpen = document.getElementById('mobileMenuIconOpen');
+      const mIconClose = document.getElementById('mobileMenuIconClose');
+      if (mobileMenuBtn && mobileNavDrawer) {
+        const setOpen = (open) => {
+          mobileNavDrawer.classList.toggle('open', open);
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (mIconOpen) mIconOpen.style.display = open ? 'none' : 'block';
+          if (mIconClose) mIconClose.style.display = open ? 'block' : 'none';
+        };
+        mobileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(!mobileNavDrawer.classList.contains('open'));
+        });
+        document.addEventListener('click', (e) => {
+          if (mobileNavDrawer.classList.contains('open') && !mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            setOpen(false);
+          }
         });
       }
     </script>

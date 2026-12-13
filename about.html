@@ -37,11 +37,25 @@
           <a href="./contact.html" class="nav-link">Contact</a>
         </nav>
 
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
-          <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="header-actions">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
+            <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg id="mobileMenuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg id="mobileMenuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+        <a href="./#viewCompressor" class="mobile-nav-link">Compress</a>
+        <a href="./#viewConverter" class="mobile-nav-link">Convert</a>
+        <a href="./neet-photo-resizer.html" class="mobile-nav-link">NEET Guide</a>
+        <a href="./ssc-photo-resizer.html" class="mobile-nav-link">SSC Guide</a>
+        <a href="./about.html" class="mobile-nav-link active">About</a>
+        <a href="./contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
     </header>
 
     <main class="standalone-page-wrapper">
@@ -137,6 +151,27 @@
         themeToggleBtn.addEventListener('click', () => {
           const current = document.documentElement.getAttribute('data-theme');
           applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      const mIconOpen = document.getElementById('mobileMenuIconOpen');
+      const mIconClose = document.getElementById('mobileMenuIconClose');
+      if (mobileMenuBtn && mobileNavDrawer) {
+        const setOpen = (open) => {
+          mobileNavDrawer.classList.toggle('open', open);
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (mIconOpen) mIconOpen.style.display = open ? 'none' : 'block';
+          if (mIconClose) mIconClose.style.display = open ? 'block' : 'none';
+        };
+        mobileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(!mobileNavDrawer.classList.contains('open'));
+        });
+        document.addEventListener('click', (e) => {
+          if (mobileNavDrawer.classList.contains('open') && !mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            setOpen(false);
+          }
         });
       }
     </script>
