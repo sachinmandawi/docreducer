@@ -175,6 +175,18 @@ export async function compressToTargetKB(img, file, options = {}) {
     const testW = Math.max(60, Math.round(currentWidth * scale));
     const testH = Math.max(60, Math.round(currentHeight * scale));
 
+    // Fast check: if high quality (0.92) already fits within targetBytes, accept full scale immediately
+    const maxCheck = await testCompression(img, testW, testH, mimeType, 0.92, rotation);
+    if (maxCheck.blob.size <= targetBytes) {
+      if (!bestBlob || scale === 1.0 || bestQuality < 0.45) {
+        bestBlob = maxCheck.blob;
+        bestQuality = 0.92;
+        finalWidth = testW;
+        finalHeight = testH;
+      }
+      break;
+    }
+
     // Fast check: if minimum quality (0.08) at this dimension is already too large, skip this scale immediately
     const minCheck = await testCompression(img, testW, testH, mimeType, 0.08, rotation);
     if (minCheck.blob.size > targetBytes * 1.05 && scale > 0.15) {
@@ -201,12 +213,20 @@ export async function compressToTargetKB(img, file, options = {}) {
     }
 
     if (stageBestBlob) {
-      bestBlob = stageBestBlob;
-      bestQuality = stageBestQuality;
-      finalWidth = testW;
-      finalHeight = testH;
-      // If we got within 70% of target and quality is decent, accept this result
-      if (bestBlob.size >= targetBytes * 0.70 && bestQuality >= 0.40) {
+      // Keep the highest-resolution result that achieves decent quality, and never shrink a crisp image
+      const shouldReplace =
+        !bestBlob ||
+        (bestQuality < 0.45 && stageBestQuality > bestQuality + 0.1) ||
+        (!bestBlob.size && stageBestBlob.size <= targetBytes);
+
+      if (shouldReplace) {
+        bestBlob = stageBestBlob;
+        bestQuality = stageBestQuality;
+        finalWidth = testW;
+        finalHeight = testH;
+      }
+
+      if (bestQuality >= 0.45) {
         break;
       }
     }

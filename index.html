@@ -592,15 +592,15 @@
             <div class="stats-summary-grid">
               <div class="stat-item">
                 <div class="stat-label">Original Size</div>
-                <div class="stat-val-orig" id="statOriginalSize">3.8 MB</div>
+                <div class="stat-val-orig" id="statOriginalSize">&mdash;</div>
               </div>
               <div class="stat-item">
                 <div class="stat-label">Compressed Size</div>
-                <div class="stat-val-comp" id="statCompressedSize">48.2 KB</div>
+                <div class="stat-val-comp" id="statCompressedSize">&mdash;</div>
               </div>
               <div class="stat-item">
                 <div class="stat-label">Space Saved</div>
-                <div class="stat-val-saved" id="statSavedPercent">-98%</div>
+                <div class="stat-val-saved" id="statSavedPercent">&mdash;</div>
               </div>
             </div>
 
@@ -609,13 +609,13 @@
               <div class="preview-col">
                 <div class="preview-tag">Before (Original)</div>
                 <div class="preview-img-wrapper">
-                  <img id="imgPreviewOriginal" alt="Original Image Preview" />
+                  <img id="imgPreviewOriginal" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Original Image Preview" />
                 </div>
               </div>
               <div class="preview-col">
                 <div class="preview-tag">After (Optimized)</div>
                 <div class="preview-img-wrapper">
-                  <img id="imgPreviewCompressed" alt="Compressed Image Preview" />
+                  <img id="imgPreviewCompressed" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Compressed Image Preview" />
                 </div>
               </div>
             </div>
@@ -626,7 +626,7 @@
             <!-- Download Button -->
             <button type="button" class="btn-download-main" id="btnDownload">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span id="btnDownloadText">Download Compressed Image (48.2 KB)</span>
+              <span id="btnDownloadText">Optimizing Image...</span>
             </button>
 
             <div class="secondary-actions">
@@ -700,19 +700,19 @@
               <div class="stats-summary-grid">
                 <div class="stat-item">
                   <div class="stat-label">Original PDF Size</div>
-                  <div class="stat-val-orig" id="statPdfOriginalSize">2.4 MB</div>
+                  <div class="stat-val-orig" id="statPdfOriginalSize">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Compressed PDF Size</div>
-                  <div class="stat-val-comp" id="statPdfCompressedSize">96.8 KB</div>
+                  <div class="stat-val-comp" id="statPdfCompressedSize">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Space Saved</div>
-                  <div class="stat-val-saved" id="statPdfSavedPercent">-96%</div>
+                  <div class="stat-val-saved" id="statPdfSavedPercent">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Total Pages</div>
-                  <div class="stat-val" id="statPdfPagesCount">2 Pages</div>
+                  <div class="stat-val" id="statPdfPagesCount">&mdash;</div>
                 </div>
               </div>
 
@@ -730,7 +730,7 @@
               <!-- Download Button -->
               <button type="button" class="btn-download-main" id="btnDownloadPdf">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span id="btnDownloadPdfText">Download Compressed PDF (96.8 KB)</span>
+                <span id="btnDownloadPdfText">Compressing PDF...</span>
               </button>
 
               <div class="secondary-actions">
@@ -905,26 +905,26 @@
               <div class="stats-summary-grid">
                 <div class="stat-item">
                   <div class="stat-label">Source Format</div>
-                  <div class="stat-val" id="statConverterOrigFmt">PNG</div>
+                  <div class="stat-val" id="statConverterOrigFmt">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Original Size</div>
-                  <div class="stat-val" id="statConverterOrigSize">4.81 MB</div>
+                  <div class="stat-val" id="statConverterOrigSize">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Converted Size</div>
-                  <div class="stat-val-highlight" id="statConverterNewSize">320 KB</div>
+                  <div class="stat-val-highlight" id="statConverterNewSize">&mdash;</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-label">Size Change</div>
-                  <div class="stat-val-saved" id="statConverterDelta">-93.3%</div>
+                  <div class="stat-val-saved" id="statConverterDelta">&mdash;</div>
                 </div>
               </div>
 
               <!-- Preview container -->
               <div class="converter-preview-area" id="converterPreviewArea">
                 <div class="preview-img-wrapper" id="converterImgPreviewWrap">
-                  <img id="imgPreviewConverted" alt="Converted Image Preview" />
+                  <img id="imgPreviewConverted" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Converted Image Preview" />
                 </div>
                 <div class="pdf-preview-card" id="converterPdfPreviewCard" style="display:none;">
                   <div class="pdf-preview-icon">📄</div>

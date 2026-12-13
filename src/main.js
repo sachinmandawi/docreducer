@@ -11,6 +11,8 @@ import {
 } from './pdf-engine.js';
 import JSZip from 'jszip';
 
+const BLANK_IMG_SRC = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E";
+
 // Compressor State Variables
 let currentFile = null;
 let currentImage = null;
@@ -18,6 +20,7 @@ let originalDataUrl = null;
 let currentRotation = 0;
 let currentResult = null;
 let isCompressing = false;
+let pendingCompression = false;
 let debounceTimer = null;
 let batchQueue = [];
 
@@ -31,6 +34,7 @@ let convQuality = 0.92;
 let convPdfLayout = 'fit';
 let convResult = null;
 let isConverting = false;
+let pendingConversion = false;
 let convDebounceTimer = null;
 let convBatchQueue = [];
 
@@ -38,6 +42,7 @@ let convBatchQueue = [];
 let currentPdfFile = null;
 let currentPdfResult = null;
 let isCompressingPdf = false;
+let pendingPdfCompression = false;
 let pdfDebounceTimer = null;
 
 // PDF to Image State Variables
@@ -506,6 +511,10 @@ async function handleFilesSelected(files) {
     displayFileSpecs.textContent = `${formatBytes(currentFile.size)} \u2022 ${img.naturalWidth} \u00d7 ${img.naturalHeight} px`;
     thumbMini.src = dataUrl;
     imgPreviewOriginal.src = dataUrl;
+    imgPreviewCompressed.src = dataUrl;
+    statOriginalSize.textContent = formatBytes(currentFile.size);
+    statCompressedSize.textContent = '...';
+    statSavedPercent.textContent = '...';
 
     dropZone.style.display = 'none';
     if (pdfCompressEditorStage) {
@@ -532,7 +541,11 @@ async function handleFilesSelected(files) {
  * Trigger Real-time Compression
  */
 async function triggerCompression() {
-  if (!currentImage || !currentFile || isCompressing) return;
+  if (!currentImage || !currentFile) return;
+  if (isCompressing) {
+    pendingCompression = true;
+    return;
+  }
   isCompressing = true;
 
   btnDownloadText.textContent = 'Optimizing Image...';
@@ -567,6 +580,10 @@ async function triggerCompression() {
     btnDownloadText.textContent = 'Error during compression';
   } finally {
     isCompressing = false;
+    if (pendingCompression) {
+      pendingCompression = false;
+      triggerCompression();
+    }
   }
 }
 
@@ -628,12 +645,36 @@ function highlightActivePreset(kb) {
   });
 }
 
+function resetCustomDropdown(menuId, labelId, selectEl, defaultValue, defaultLabel) {
+  if (selectEl) selectEl.value = defaultValue;
+  const label = document.getElementById(labelId);
+  if (label) label.textContent = defaultLabel;
+  const menu = document.getElementById(menuId);
+  if (menu) {
+    menu.querySelectorAll('.custom-dropdown-item').forEach(item => {
+      item.classList.toggle('active', item.getAttribute('data-value') === defaultValue);
+    });
+  }
+}
+
 function resetTool() {
   currentFile = null;
   currentImage = null;
   currentResult = null;
   currentRotation = 0;
+  pendingCompression = false;
   fileInput.value = '';
+  if (maxWidthInput) maxWidthInput.value = '';
+  if (advancedSettingsBody) advancedSettingsBody.classList.remove('open');
+  if (advArrow) advArrow.innerHTML = '&darr;';
+  resetCustomDropdown('formatDropdownMenu', 'formatDropdownLabel', formatSelect, 'image/jpeg', 'JPEG (Recommended \u2022 Default)');
+  resetCustomDropdown('examDropdownMenu', 'examDropdownLabel', examPresetSelect, '', '-- Choose Exam / Job Portal Preset --');
+  if (thumbMini) thumbMini.src = BLANK_IMG_SRC;
+  if (imgPreviewOriginal) imgPreviewOriginal.src = BLANK_IMG_SRC;
+  if (imgPreviewCompressed) imgPreviewCompressed.src = BLANK_IMG_SRC;
+  if (statOriginalSize) statOriginalSize.textContent = '\u2014';
+  if (statCompressedSize) statCompressedSize.textContent = '\u2014';
+  if (statSavedPercent) statSavedPercent.textContent = '\u2014';
   dropZone.style.display = 'block';
   editorStage.style.display = 'none';
   editorStage.classList.remove('active');
@@ -747,6 +788,8 @@ async function setupBatchQueue(files) {
   batchQueueContainer.classList.add('active');
 
   const target = parseInt(targetKbInput.value, 10) || 50;
+  const format = formatSelect ? formatSelect.value : 'image/jpeg';
+  const maxWidth = (maxWidthInput && parseInt(maxWidthInput.value, 10)) || null;
 
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
@@ -761,7 +804,7 @@ async function setupBatchQueue(files) {
 
     try {
       const { img } = await loadImage(file);
-      const res = await compressToTargetKB(img, file, { targetKB: target });
+      const res = await compressToTargetKB(img, file, { targetKB: target, format, maxWidth });
       batchQueue.push({ file, result: res });
       
       const statusEl = itemEl.querySelector('.batch-item-status');
@@ -1518,6 +1561,11 @@ async function handleConverterFilesSelected(files) {
     const detectedFmt = convFile.type.replace('image/', '').toUpperCase() || 'IMAGE';
     converterDisplayFileSpecs.textContent = `${detectedFmt} \u2022 ${formatBytes(convFile.size)} \u2022 ${img.naturalWidth} \u00d7 ${img.naturalHeight} px`;
     converterThumbMini.src = dataUrl;
+    if (imgPreviewConverted) imgPreviewConverted.src = dataUrl;
+    if (statConverterOrigFmt) statConverterOrigFmt.textContent = (convFile.name.split('.').pop() || detectedFmt).toUpperCase();
+    if (statConverterOrigSize) statConverterOrigSize.textContent = formatBytes(convFile.size);
+    if (statConverterNewSize) statConverterNewSize.textContent = '...';
+    if (statConverterDelta) statConverterDelta.textContent = '...';
 
     converterDropZone.style.display = 'none';
     if (pdfToImageEditorStage) {
@@ -1564,7 +1612,11 @@ async function loadSampleConverter() {
  * Run Format Conversion
  */
 async function runConversion() {
-  if (!convImage || !convFile || isConverting) return;
+  if (!convImage || !convFile) return;
+  if (isConverting) {
+    pendingConversion = true;
+    return;
+  }
   isConverting = true;
 
   btnDownloadConvertedText.textContent = 'Converting Image...';
@@ -1636,6 +1688,10 @@ async function runConversion() {
     btnDownloadConverted.style.opacity = '1';
   } finally {
     isConverting = false;
+    if (pendingConversion) {
+      pendingConversion = false;
+      runConversion();
+    }
   }
 }
 
@@ -1830,6 +1886,10 @@ async function handlePdfCompressFile(file) {
   currentPdfFile = file;
   if (pdfDisplayFileName) pdfDisplayFileName.textContent = file.name;
   if (pdfDisplayFileSpecs) pdfDisplayFileSpecs.textContent = `${formatBytes(file.size)}`;
+  if (statPdfOriginalSize) statPdfOriginalSize.textContent = formatBytes(file.size);
+  if (statPdfCompressedSize) statPdfCompressedSize.textContent = '...';
+  if (statPdfSavedPercent) statPdfSavedPercent.textContent = '...';
+  if (statPdfPagesCount) statPdfPagesCount.textContent = '...';
 
   if (dropZone) dropZone.style.display = 'none';
   if (editorStage) {
@@ -1877,7 +1937,11 @@ function debouncedRunPdfCompression() {
 }
 
 async function runPdfCompression() {
-  if (!currentPdfFile || isCompressingPdf) return;
+  if (!currentPdfFile) return;
+  if (isCompressingPdf) {
+    pendingPdfCompression = true;
+    return;
+  }
   isCompressingPdf = true;
 
   const targetKB = (pdfTargetKbInput && parseInt(pdfTargetKbInput.value, 10)) || 100;
@@ -1914,6 +1978,10 @@ async function runPdfCompression() {
   } finally {
     if (pdfCompressProgressWrap) pdfCompressProgressWrap.style.display = 'none';
     isCompressingPdf = false;
+    if (pendingPdfCompression) {
+      pendingPdfCompression = false;
+      runPdfCompression();
+    }
   }
 }
 
